@@ -44,7 +44,7 @@ x-cardano-relay-10-7-1: &cardano-relay-10-7-1
 x-amaru: &amaru
   # Amaru is relay-only in this testnet. It receives no stake pool keys,
   # no KES/VRF/opcert material, and no block-producing command.
-  image: ghcr.io/lambdasistemi/amaru-bootstrap-producer:4fc41e21b5bccb7beee7e5796e7ff9a09e78d9bc@sha256:e8c8403d491a6966b2a1aa3e59730f48269de040bda014078afa927f90105692
+  image: ghcr.io/lambdasistemi/amaru-bootstrap-producer:05155d3f93459d4849351bb79dd8f0e0120693d8@sha256:2cb31625a682926144cd8d38766ae165f4d0f5c7c5a602dcbf22f02ff6bd8b72
   entrypoint:
     - /bin/sh
   environment:
@@ -155,7 +155,7 @@ services:
       - tracer:/tracer
 
   bootstrap-producer:
-    image: ghcr.io/lambdasistemi/amaru-bootstrap-producer:4fc41e21b5bccb7beee7e5796e7ff9a09e78d9bc@sha256:e8c8403d491a6966b2a1aa3e59730f48269de040bda014078afa927f90105692
+    image: ghcr.io/lambdasistemi/amaru-bootstrap-producer:05155d3f93459d4849351bb79dd8f0e0120693d8@sha256:2cb31625a682926144cd8d38766ae165f4d0f5c7c5a602dcbf22f02ff6bd8b72
     container_name: bootstrap-producer
     labels: *fault-exclude
     hostname: bootstrap-producer.example
@@ -249,7 +249,7 @@ services:
     restart: on-failure
 
   amaru-consumer-seed:
-    image: ghcr.io/lambdasistemi/amaru-bootstrap-producer:4fc41e21b5bccb7beee7e5796e7ff9a09e78d9bc@sha256:e8c8403d491a6966b2a1aa3e59730f48269de040bda014078afa927f90105692
+    image: ghcr.io/lambdasistemi/amaru-bootstrap-producer:05155d3f93459d4849351bb79dd8f0e0120693d8@sha256:2cb31625a682926144cd8d38766ae165f4d0f5c7c5a602dcbf22f02ff6bd8b72
     container_name: amaru-consumer-seed
     labels: *fault-exclude
     entrypoint: [/bin/sh, -ec]
